@@ -17,8 +17,8 @@
  const oldRender=render;
  const menu=$('menu');
  const imageBase=(style)=>style==='character-crew'?'assets/character-crew/':'assets/styles/'+style+'/';
- const art=(style,team,kind,angle)=>style==='stick-figure'?'assets/stick-figure-sprites.webp':imageBase(style)+team+'-'+kind+'-'+angle+'.webp';
- const preview=style=>style==='stick-figure'?'assets/stick-figure-sprites.webp':'assets/style-previews/'+style+'.webp';
+ const art=(style,team,kind,angle)=>style==='stick-figure'?'assets/stick-figure-sprites.png':imageBase(style)+team+'-'+kind+'-'+angle+'.webp';
+ const preview=style=>style==='stick-figure'?'assets/stick-figure-sprites.png':'assets/style-previews/'+style+'.webp';
  function spriteName(img){
   if(!img)return null;
   let basename=img.dataset.baseName;
