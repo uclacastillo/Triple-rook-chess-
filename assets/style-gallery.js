@@ -17,7 +17,7 @@
  const oldRender=render;
  const menu=$('menu');
  const imageBase=(style)=>style==='character-crew'?'assets/character-crew/':'assets/styles/'+style+'/';
- const art=(style,team,kind,angle)=>style==='stick-figure'?window.TripleRookCharacterCrew.stickArt(kind,team):imageBase(style)+team+'-'+kind+'-'+angle+'.webp';
+ const art=(style,team,kind,angle)=>style==='stick-figure'?window.TripleRookCharacterCrew.stickArt(kind==='king-rook'?'king':kind,team):imageBase(style)+team+'-'+kind+'-'+angle+'.webp';
  const preview=style=>style==='stick-figure'?window.TripleRookCharacterCrew.stickArt('pawn','blue'):'assets/style-previews/'+style+'.webp';
  function spriteName(img){
   if(!img)return null;
@@ -59,7 +59,7 @@
  const homeShelf=document.createElement('section');homeShelf.className='style-shelf';homeShelf.id='styleShelf';homeShelf.setAttribute('aria-label','Choose your chess piece style');
  const shelfTitle=document.createElement('div');shelfTitle.className='style-shelf-head';
  shelfTitle.innerHTML='<h2 class="style-shelf-title">Choose your piece style</h2>';
- const explore=document.createElement('button');explore.type='button';explore.className='style-explore';explore.id='showStyleGallery';explore.textContent='See all 4 →';
+ const explore=document.createElement('button');explore.type='button';explore.className='style-explore';explore.id='showStyleGallery';explore.textContent='See all 5 →';
  shelfTitle.append(explore);
  const homeCards=document.createElement('div');homeCards.className='style-choices';homeCards.setAttribute('aria-label','Available piece sets');
  const homeStatus=document.createElement('div');homeStatus.className='style-status';homeStatus.id='styleStatus';homeStatus.setAttribute('aria-live','polite');
