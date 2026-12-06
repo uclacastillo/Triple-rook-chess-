@@ -17,14 +17,14 @@
  function stickArt(kind,team){
   const accent=team==='blue'?'#58baff':'#ff756f';
   const weapons={
-   pawn:'<path d="M29 66 L111 66 L111 78 L29 78 Z M76 78 L84 83 L84 94 L70 94 L70 78 Z M38 63 L93 63 L93 66" fill="#fff"/>',
-   knight:'<path d="M20 66 L116 66 L116 78 L20 78 Z M66 78 L77 83 L77 101 L64 101 L64 78 Z M31 62 L102 62 L102 66 M108 62 L116 62 L116 68" fill="#fff"/>',
-   bishop:'<path d="M13 66 L117 66 L117 78 L13 78 Z M68 78 L80 84 L80 103 L67 103 L67 78 Z M23 61 L39 61 L48 66 M92 61 L108 61 L108 66 M13 63 L24 63" fill="#fff"/>',
-   rook:'<path d="M10 67 L117 67 L117 77 L10 77 Z M22 62 L110 62 L110 67 M72 77 L83 83 L83 94 L70 94 L70 77 Z M27 60 L35 60 L35 63 M44 60 L52 60 L52 63 M61 60 L69 60 L69 63 M78 60 L86 60 L86 63" fill="#fff"/>',
-   queen:'<path d="M13 65 L117 65 L117 81 L13 81 Z M21 61 L105 61 L105 65 M39 81 L47 86 L47 97 L35 97 L35 81 M55 65 L55 81 M71 65 L71 81 M87 65 L87 81 M103 65 L103 81 M118 65 L120 65 L120 81 L118 81" fill="#fff"/>',
-   king:'<path d="M9 67 L100 67 L100 79 L9 79 Z M98 63 L119 53 L119 92 L98 79 Z M37 62 L88 62 L88 67 M68 79 L78 85 L78 96 L65 96 L65 79 Z" fill="#fff"/>'
+   pawn:'<path d="M42 66 L119 66 L119 78 L42 78 Z M82 78 L91 84 L91 96 L78 96 L78 78 Z M50 63 L104 63 L104 66" fill="#fff"/>',
+   knight:'<path d="M31 66 L125 66 L125 78 L31 78 Z M78 78 L89 84 L89 105 L76 105 L76 78 Z M43 62 L111 62 L111 66 M117 62 L125 62 L125 68" fill="#fff"/>',
+   bishop:'<path d="M22 66 L127 66 L127 78 L22 78 Z M79 78 L91 84 L91 106 L78 106 L78 78 Z M32 61 L48 61 L57 66 M101 61 L118 61 L118 66 M22 63 L33 63" fill="#fff"/>',
+   rook:'<path d="M17 67 L128 67 L128 77 L17 77 Z M29 62 L120 62 L120 67 M82 77 L94 83 L94 97 L80 97 L80 77 Z M34 60 L42 60 L42 63 M52 60 L60 60 L60 63 M70 60 L78 60 L78 63 M88 60 L96 60 L96 63" fill="#fff"/>',
+   queen:'<path d="M21 65 L128 65 L128 81 L21 81 Z M30 61 L116 61 L116 65 M48 81 L56 87 L56 100 L43 100 L43 81 M64 65 L64 81 M82 65 L82 81 M100 65 L100 81 M118 65 L118 81" fill="#fff"/>',
+   king:'<path d="M14 67 L108 67 L108 79 L14 79 Z M105 63 L132 51 L132 94 L105 79 Z M43 62 L96 62 L96 67 M77 79 L89 85 L89 99 L75 99 L75 79 Z" fill="#fff"/>'
   };
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 140"><g stroke="#111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M61 54 L59 94 M58 64 L34 73 L26 73 M59 64 L87 72 L99 72 M59 94 L34 124 M59 94 L84 124"/></g><ellipse cx="61" cy="29" rx="27" ry="25" fill="#fff" stroke="#111" stroke-width="6.5"/><path d="M51 21 L51 32 M70 21 L70 32 M49 40 Q61 49 75 39" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/><path d="M58 57 L65 57" stroke="'+accent+'" stroke-width="7" stroke-linecap="round"/><g stroke="#111" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">'+(weapons[kind]||weapons.pawn)+'</g></svg>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 135"><g stroke="#111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M70 61 L68 94 M68 69 L45 75 L36 73 M69 69 L94 74 L104 72 M68 94 L43 124 M68 94 L96 124"/></g><ellipse cx="70" cy="32" rx="39" ry="31" fill="#fff" stroke="#111" stroke-width="6.5"/><path d="M39 12 Q45 3 58 6" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/><path d="M55 23 L55 37 M82 23 L82 37 M49 48 Q69 61 91 46" fill="none" stroke="#111" stroke-width="5.5" stroke-linecap="round"/><path d="M66 64 L73 64" stroke="'+accent+'" stroke-width="7" stroke-linecap="round"/><g stroke="#111" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">'+(weapons[kind]||weapons.pawn)+'</g></svg>';
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
  }
  function gameArtPath(piece,reverse){
