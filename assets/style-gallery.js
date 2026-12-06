@@ -123,7 +123,7 @@
    if(pending==='stick-figure'){
     const index=({pawn:0,knight:1,bishop:2,rook:3,queen:4,'king-rook':5})[kind]??0;
     const width=parseFloat(img.style.width);
-    img.style.height=(width*1200/12*140/128/1120*100)+'%';
+    img.style.height=(width*1200/12*160/128/1120*100)+'%';
     img.style.objectFit='cover';img.style.objectPosition=(index*20)+'% center';
    } else {img.style.height='';img.style.objectFit='';img.style.objectPosition=''}
   });
