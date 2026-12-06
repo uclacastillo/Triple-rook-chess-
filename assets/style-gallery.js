@@ -10,7 +10,7 @@
  ];
  const STYLE_IDS=new Set(STYLES.map(s=>s.id));
  const $=id=>document.getElementById(id);
- let applied='character-crew';
+ let applied='stick-figure';
  try{const saved=localStorage.getItem('trc-piece-style-v1');if(STYLE_IDS.has(saved))applied=saved}catch(_){}
  let pending=applied;
  document.body.dataset.pieceStyle=applied;
