@@ -29,7 +29,7 @@
  }
  function gameArtPath(piece,reverse){
   const team=piece.side==='W'?'blue':'red';
-  if(window.TripleRookStyles?.get?.()==='stick-figure')return stickArt(({p:'pawn',n:'knight',b:'bishop',q:'queen',k:'king',r:'rook'})[piece.type],team);
+  if(window.TripleRookStyles?.get?.()==='stick-figure')return 'assets/stick-figure-sprites.webp';
   const kind=piece.type==='k'?'king-rook':({p:'pawn',n:'knight',b:'bishop',q:'queen',r:'rook'})[piece.type];
   return ART_ROOT+team+'-'+kind+'-'+(reverse?'back':'front')+'.webp';
  }
@@ -66,7 +66,13 @@
     img.style.top=pct(yBase,STAGE_HEIGHT);
     // Pawns stay subordinate in height; king-rook and queen have a hero silhouette.
     const magnify=window.TripleRookStyles?.get?.()==='stick-figure'?1:({'p':.89,'n':1.02,'b':.99,'q':1.02,'k':1.07,'r':.98})[p.type];
-    img.style.width=pct(tileWidth*magnify,STAGE_WIDTH);
+    if(window.TripleRookStyles?.get?.()==='stick-figure'){
+     const index=({p:0,n:1,b:2,r:3,q:4,k:5})[p.type]??0;
+     const spriteWidth=tileWidth*.96;
+     img.style.width=pct(spriteWidth,STAGE_WIDTH);
+     img.style.height=pct(spriteWidth*140/128,STAGE_HEIGHT);
+     img.style.objectFit='cover';img.style.objectPosition=(index*20)+'% center';
+    } else img.style.width=pct(tileWidth*magnify,STAGE_WIDTH);
     img.style.zIndex=String(9+rr);
     img.draggable=false;img.setAttribute('aria-hidden','true');
     sprites.appendChild(img);
