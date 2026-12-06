@@ -5,7 +5,8 @@
   {id:'character-crew',name:'Character Crew',subtitle:'Playful heroes and tiny castle friends'},
   {id:'neo-arena',name:'Neo Arena',subtitle:'Chrome, electric blue and vivid red'},
   {id:'mythic-quest',name:'Mythic Quest',subtitle:'Enchanted gold and jewel-tone details'},
-  {id:'atelier-modern',name:'Atelier Modern',subtitle:'Sculpted marble, ebony and warm brass'}
+  {id:'atelier-modern',name:'Atelier Modern',subtitle:'Sculpted marble, ebony and warm brass'},
+  {id:'stick-figure',name:'Stick Figure Army',subtitle:'Your smiling stick figure, with a different weapon for every piece'}
  ];
  const STYLE_IDS=new Set(STYLES.map(s=>s.id));
  const $=id=>document.getElementById(id);
@@ -16,8 +17,8 @@
  const oldRender=render;
  const menu=$('menu');
  const imageBase=(style)=>style==='character-crew'?'assets/character-crew/':'assets/styles/'+style+'/';
- const art=(style,team,kind,angle)=>imageBase(style)+team+'-'+kind+'-'+angle+'.webp';
- const preview=style=>'assets/style-previews/'+style+'.webp';
+ const art=(style,team,kind,angle)=>style==='stick-figure'?window.TripleRookCharacterCrew.stickArt(kind,team):imageBase(style)+team+'-'+kind+'-'+angle+'.webp';
+ const preview=style=>style==='stick-figure'?window.TripleRookCharacterCrew.stickArt('pawn','blue'):'assets/style-previews/'+style+'.webp';
  function spriteName(img){
   if(!img)return null;
   let basename=img.dataset.baseName;
@@ -109,7 +110,7 @@
   const a=vertex(rr+1,cc),b=vertex(rr+1,cc+1),t=vertex(rr,cc);
   const img=document.createElement('img');img.alt='';img.setAttribute('aria-hidden','true');img.draggable=false;
   img.style.left=(100*(a.x+b.x)/2/1200).toFixed(3)+'%';img.style.top=(100*(a.y-(a.y-t.y)*.13)/1120).toFixed(3)+'%';
-  const size=(b.x-a.x)*({rook:.8,knight:.86,queen:.88,'king-rook':.9,pawn:.66,bishop:.86}[kind]);
+  const size=(b.x-a.x)*(pending==='stick-figure'?.88:({rook:.8,knight:.86,queen:.88,'king-rook':.9,pawn:.66,bishop:.86}[kind]));
   img.style.width=(size/12).toFixed(3)+'%';
   img.style.zIndex=String(9+rr);
   boardPreview.append(img);stageSprites.push({img,team,kind,face});
