@@ -25,3 +25,8 @@
 @media(max-width:600px){.top-actions{gap:5px}.top-actions .pill-btn{padding:8px 9px;font-size:.72rem}#characterViewToggle{font-size:.73rem;letter-spacing:-.02em}.board-legend{font-size:.68rem}.board-shell{padding:4px}.board.character-view .char-dot{width:9px;height:9px;border-width:1px}}
 @media(max-width:365px){.brand{font-size:.86rem}.board-legend span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){.board.character-view .char-sprite,.board.character-view .char-square{transition:none}}
+
+/* Stick Figure Army skin: every unit keeps the same footprint; only its weapon changes. */
+body[data-piece-style="stick-figure"] .board.character-view .char-sprite{width:11.0%!important;filter:drop-shadow(0 0 3px #55baff88) drop-shadow(0 4px 3px #080e1b)!important}
+body[data-piece-style="stick-figure"] .board.character-view .char-sprite.team-red{filter:drop-shadow(0 0 3px #ff756f99) drop-shadow(0 4px 3px #080e1b)!important}
+body[data-piece-style="stick-figure"] .board.character-view .char-sprite.selected{filter:drop-shadow(0 0 7px #ffe08a) drop-shadow(0 4px 3px #080e1b)!important}
