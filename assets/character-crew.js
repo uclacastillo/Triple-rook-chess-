@@ -69,8 +69,8 @@
     if(window.TripleRookStyles?.get?.()==='stick-figure'){
      const index=({p:0,n:1,b:2,r:3,q:4,k:5})[p.type]??0;
      const spriteWidth=tileWidth*.96;
-     img.style.width=pct(spriteWidth,STAGE_WIDTH);
-     img.style.height=pct(spriteWidth*140/128,STAGE_HEIGHT);
+     img.style.width=pct(spriteWidth*.8,STAGE_WIDTH);
+     img.style.height=pct(spriteWidth,STAGE_HEIGHT);
      img.style.objectFit='cover';img.style.objectPosition=(index*20)+'% center';
     } else img.style.width=pct(tileWidth*magnify,STAGE_WIDTH);
     img.style.zIndex=String(9+rr);
