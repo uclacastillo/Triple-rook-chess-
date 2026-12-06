@@ -29,7 +29,7 @@
  }
  function gameArtPath(piece,reverse){
   const team=piece.side==='W'?'blue':'red';
-  if(window.TripleRookStyles?.get?.()==='stick-figure')return 'assets/stick-figure-sprites.webp';
+  if(window.TripleRookStyles?.get?.()==='stick-figure')return 'assets/stick-figure-sprites.png';
   const kind=piece.type==='k'?'king-rook':({p:'pawn',n:'knight',b:'bishop',q:'queen',r:'rook'})[piece.type];
   return ART_ROOT+team+'-'+kind+'-'+(reverse?'back':'front')+'.webp';
  }
